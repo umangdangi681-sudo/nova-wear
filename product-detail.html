@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gear Detail | Nova Wear</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <nav class="glass">
+        <div class="container nav-content">
+            <a href="index.html" class="nav-logo neon-text-purple">Nova Wear</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="#">Mission</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button id="cart-btn" class="nav-icon-btn">
+                    <span class="cart-icon">🛒</span>
+                    <span id="cart-count">0</span>
+                </button>
+                <button id="menu-toggle" class="mobile-menu-btn">☰</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container product-detail-layout">
+        <div class="detail-img-container glass">
+            <img id="detail-image"
+                src="/Users/umangdangi/.gemini/antigravity/brain/e866c3b9-f900-4a08-9069-4785db299d1a/hoodie_product_v2_1771673714636.png"
+                alt="Product Name">
+        </div>
+        <div class="detail-info">
+            <h1 id="detail-title" class="neon-text-cyan">Aether Hoodie</h1>
+            <p id="detail-desc" style="color: var(--text-dim); margin-bottom: 20px;">The Aether Hoodie is crafted for
+                the pioneers of the digital frontier. Features integrated fiber-optic piping and a nebula-weave fabric
+                for ultimate comfort in zero-G environments.</p>
+            <div id="detail-price" class="detail-price">$89.00</div>
+
+            <div class="size-selector">
+                <h4>Select Frame Size</h4>
+                <div class="size-options">
+                    <button class="size-btn">S</button>
+                    <button class="size-btn active">M</button>
+                    <button class="size-btn">L</button>
+                    <button class="size-btn">XL</button>
+                </div>
+            </div>
+
+            <div class="detail-actions">
+                <button class="btn btn-primary btn-add-cart">Initialize Order</button>
+                <button class="btn btn-outline">Add to Wishlist</button>
+            </div>
+
+            <div style="margin-top: 40px; border-top: 1px solid var(--glass-border); padding-top: 20px;">
+                <h4 style="color: var(--secondary); margin-bottom: 10px;">Technical Specs</h4>
+                <ul style="color: var(--text-dim); font-size: 0.9rem;">
+                    <li>• Water-repellent cyber-shell</li>
+                    <li>• 360° Neon lumen intensity</li>
+                    <li>• Atmospheric pressure regulation</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <footer class="glass">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <h2 class="nav-logo neon-text-purple">Nova Wear</h2>
+                <p>Equipping the travelers of the new age.</p>
+                <div class="social-links">
+                    <a href="#" class="social-icon">IG</a>
+                    <a href="#" class="social-icon">TW</a>
+                    <a href="#" class="social-icon">DS</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Nova Wear Industries. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Simple mock for product dynamic content
+        const urlParams = new URLSearchParams(window.location.search);
+        const productId = urlParams.get('id');
+
+        const products = {
+            '1': {
+                title: 'Aether Hoodie',
+                price: '$89.00',
+                image: '/Users/umangdangi/.gemini/antigravity/brain/e866c3b9-f900-4a08-9069-4785db299d1a/hoodie_product_v2_1771673714636.png',
+                desc: 'The Aether Hoodie is crafted for the pioneers of the digital frontier. Features integrated fiber-optic piping and a nebula-weave fabric for ultimate comfort in zero-G environments.'
+            },
+            '2': {
+                title: 'Titan Cargo Pants',
+                price: '$120.00',
+                image: '/Users/umangdangi/.gemini/antigravity/brain/e866c3b9-f900-4a08-9069-4785db299d1a/cargo_pants_product_v2_1771673757553.png',
+                desc: 'Titan Cargo Pants offer modular storage for the deep space explorer. Reinforced with synth-mesh and featuring reactive cyan strips for high visibility in dark sectors.'
+            },
+            '3': {
+                title: 'Cosmic Tee',
+                price: '$45.00',
+                image: '/Users/umangdangi/.gemini/antigravity/brain/e866c3b9-f900-4a08-9069-4785db299d1a/oversized_tshirt_product_v2_1771673808892.png',
+                desc: 'A lightweight white tee with holographic star-charts. Perfect for casual terrestrial wear or as a base layer for outer-orbital excursions.'
+            }
+        };
+
+        if (productId && products[productId]) {
+            const p = products[productId];
+            document.getElementById('detail-title').innerText = p.title;
+            document.getElementById('detail-price').innerText = p.price;
+            document.getElementById('detail-image').src = p.image;
+            document.getElementById('detail-desc').innerText = p.desc;
+            document.title = `${p.title} | Nova Wear`;
+        }
+    </script>
+</body>
+
+</html>
